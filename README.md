@@ -177,22 +177,6 @@ curl -X POST http://127.0.0.1:8000/appeal-guidance \
   -H "Content-Type: application/json" -d '{"denial_reason":"no prior authorization on file"}'
 ```
 
-### Reducing hallucination risk if an LLM drafted the appeal letter
-
-- Retrieve first, then generate: the prompt carries only the retrieved snippet and the claim's own
-  fields, and the model is told to write from those alone.
-- If nothing matched, skip the LLM and send it to a human. No snippet means no grounded content,
-  which is exactly when a model starts inventing policy.
-- Use a fixed letter template with slots, so the model fills fields instead of composing free-form
-  claims about coverage.
-- Forbid new specifics: no invented dates, authorization numbers, amounts or plan citations.
-  Anything unknown has to come out as a visible placeholder.
-- Check the draft before showing it. Every number, date and code in the output must appear in the
-  claim record or the snippet, otherwise reject and retry once.
-- Keep the letter short, temperature low, and attach the snippet to the draft so a reviewer can see
-  what it was based on. Require human sign-off before anything reaches a payer.
-- Track the share of drafts edited before sending, so a regression after a prompt change is visible.
-
 ## Assumptions and shortcuts
 
 - Synthetic data. Outcomes come from two latent risk scores plus noise, so no model can be
