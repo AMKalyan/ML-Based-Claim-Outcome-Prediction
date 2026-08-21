@@ -191,3 +191,9 @@ curl -X POST http://127.0.0.1:8000/appeal-guidance \
 - The API has no auth, rate limiting or request logging, and loads the model in a single process.
 - `patient_age` is capped at 101 and `billed_amount` at 10,000 in the request schema. Sanity
   bounds, not domain rules.
+
+## Future Scope
+
+- **Validation on Real-World Datasets**: Evaluate and fine-tune the pipeline on real-world claims datasets (e.g., CMS open data or hospital billing records) to test generalization against complex payer policies.
+- **Model Explainability & Interpretability**: Integrate SHAP or LIME to return feature-attribution explanations alongside predictions, helping claims specialists understand why a claim was flagged.
+- **Dashboard/Frontend**: Build a Streamlit or React dashboard for claims analysts to visualize predictions, feature importances, and batch-process claims.
